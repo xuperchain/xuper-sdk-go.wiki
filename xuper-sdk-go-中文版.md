@@ -14,7 +14,7 @@
 * 开发语言：Go 1.12.x及以上
 * 编译器：GCC 4.8.x及以上
 * 版本控制工具：Git
- 
+
 ## 3.2 代码获取及安装
 请前往[github代码地址](https://github.com/xuperchain/xuper-sdk-go)下载或克隆最新的代码
 ```bash
@@ -279,7 +279,7 @@ func testQueryWasmContract() {
 使用助记词来恢复一个区块链账户
 #### 1.方法名称
 * func RetrieveAccount(mnemonic string, language int) (\*Account, error)
- 
+
 #### 2.参数
 | 参数名  | 含义 | 类型 |
 | :------------ |:---------------:| -----:|
@@ -369,89 +369,89 @@ func testQueryWasmContract() {
 预执行创建合约账户，在预执行的结果中可以获取创建合约账户需要花费的gas费用。
 #### 1.方法名称
 * func (ca \*ContractAccount) PreCreateContractAccount(contractAccount string) (\*pb.PreExecWithSelectUTXOResponse, error)
- 
+
 #### 2.参数
 | 参数名  | 含义 | 类型 |
 | :------------ |:---------------:| -----:|
 | contractAccount   | 合约账户名字, 规则为 XC+16个数字+@+链名，例如: "XC1234567890123456@xuper" | string |
- 
+
 #### 3.返回
 | 类型  | 含义 |
 | :------------ |:---------------:|
 | *pb.PreExecWithSelectUTXOResponse | 预执行返回的结果 |
 | error    | <ul><li>nil: 创建成功</li><li>non-nil: 失败</li></ul>  |
- 
+
 ### d. 通过预执行结果创建合约账户
 通过预执行的结果来完成创建合约账户。
 #### 1.方法名称
 * func (ca \*ContractAccount) PostCreateContractAccount(preExeResp \*pb.PreExecWithSelectUTXOResponse) (string, error)
 
 #### 2.参数
- 
+
 | 参数名  | 含义 | 类型 |
 | :------------ |:---------------:| -----:|
 | preExeResp   | 预执行结果 | *pb.PreExecWithSelectUTXOResponse |
- 
+
 #### 3.返回
- 
+
 | 类型  | 含义 |
 | :------------ |:---------------:|
 | string | 创建合约账号的交易ID |
 | error    | <ul><li>nil: 创建成功</li><li>non-nil: 失败</li></ul>  |
- 
+
 ## 4.3 转账
 普通转账交易，可以完成区块链上价值的转移。
 
 
 ### a. 初始化交易客户端
 构造一个可以进行转账交易的客户端，调用交易相关的其他方法必须通过该客户端。
- 
+
 #### 1.方法名称
 * func InitTrans(account \*account.Account, node, bcname string) \*Trans
- 
+
 #### 2.参数
- 
+
 | 参数名  | 含义 | 类型 |
 | :------------ |:---------------:| -----:|
 | account   | 用户区块链账户 | *account.Account |
 | node | 超级链网络的地址  |  string |
 | bcname | 链名称  |  string |
-  
+
 #### 3.返回
 | 类型  | 含义 |
 | :------------ |:---------------:|
 | *Trans | 交易客户端 |
- 
+
 ### b. 转账交易
 直接进行转账交易
 #### 1.方法名称
- 
+
 * func (t \*Trans) Transfer(to, amount, fee, desc string) (string, error)
 
 #### 2.参数
- 
+
 | 参数名  | 含义 | 类型 |
 | :------------ |:---------------:| -----:|
 | to   | 转账目的地址| string |
 | amount   | 转账金额 | string |
 | fee   | 转账可选支付的手续费 | string |
 | desc   | 交易描述信息 | string |
- 
+
 #### 3.返回
 | 类型  | 含义 |
 | :------------ |:---------------:|
 | string | 生成的转账交易ID |
 | error    | <ul><li>nil: 创建成功</li><li>non-nil: 失败</li></ul>  |
- 
+
 ### c. 查询交易详情
 根据交易id来查询交易的详情，该交易可以为普通转账交易、合约创建交易、合约调用交易等
- 
+
 #### 1.方法名称
- 
+
 * func (t \*Trans) QueryTx(txid string) (\*pb.TxStatus, error)
- 
+
 #### 2.参数
- 
+
 | 参数名  | 含义 | 类型 |
 | :------------ |:---------------:| -----:|
 | txid   | 待查询的交易ID| string |
@@ -462,13 +462,13 @@ func testQueryWasmContract() {
 | :------------ |:---------------:|
 | *pb.TxStatus | 得到交易的详细信息和状态 |
 | error    | <ul><li>nil: 创建成功</li><li>non-nil: 失败</li></ul>  |
- 
+
 ### d. 查询用户账户余额
 查询本区块链账户的链上余额
 #### 1.方法名称
- 
+
 * func (t \*Trans) GetBalance() (string, error) 
- 
+
 #### 2.参数
 无
 #### 3.返回
@@ -481,10 +481,10 @@ func testQueryWasmContract() {
 智能合约相关的操作，包括智能合约的部署、调用、查询等。合约名为区分一条链上合约的唯一标识。
 ### a. 初始化智能合约客户端
 构造一个可以操作智能合约的客户端,调用智能合约的相关操作时必须通过该客户端。
- 
+
 #### 1.方法名称
 * func InitWasmContract(account \*account.Account, node, bcName, contractName, contractAccount string) \*WasmContract
- 
+
 #### 2.参数
 | 参数名  | 含义 | 类型 |
 | :------------ |:---------------:| -----:|
@@ -511,7 +511,7 @@ func testQueryWasmContract() {
 | args   | 合约部署参数 | map[string]string |
 | codepath   | 合约文件位置 | string |
 | runtime   | 合约语言类型 c or go | string |
- 
+
 #### 3.返回
 | 类型  | 含义 |
 | :------------ |:---------------:|
@@ -522,9 +522,9 @@ func testQueryWasmContract() {
 ### c. 预执行部署安装合约
 预执行部署安装合约，通过预执行结果可以获取安装合约需要支付的gas费用。
 #### 1.方法名称
- 
+
 * func (c \*WasmContract) PreDeployWasmContract(arg map[string]string, codepath string, runtime string) (\*pb.PreExecWithSelectUTXOResponse, error)
- 
+
 #### 2.参数
 
 | 参数名  | 含义 | 类型 |
@@ -542,9 +542,9 @@ func testQueryWasmContract() {
 ### d. 根据预执行结果部署安装合约
 根据预执行的结果继续完成合约的安装部署
 #### 1.方法名称
- 
+
 * func (c \*WasmContract) PostWasmContract(preExeWithSelRes \*pb.PreExecWithSelectUTXOResponse) (string, error)
- 
+
 #### 2.参数
 | 参数名  | 含义 | 类型 |
 | :------------ |:---------------:| -----:|
@@ -558,7 +558,7 @@ func testQueryWasmContract() {
 
 ### e. 调用合约
 调用智能合约，并返回调用智能合约交易的交易id。该操作也可以通过操作f预执行+操作g执行来完成。
- 
+
 #### 1.方法名称
 * func (c \*WasmContract) InvokeWasmContract(methodName string, args map[string]string) (string, error)
 
@@ -600,12 +600,12 @@ func testQueryWasmContract() {
 | :------------ |:---------------:| -----:|
 | preExeWithSelRes | 预执行结果 |*pb.PreExecWithSelectUTXOResponse|
 #### 3.返回
- 
+
 | 类型  | 含义 |
 | :------------ |:---------------:|
 | string | 调用合约的交易ID |
 | error    | <ul><li>nil: 创建成功</li><li>non-nil: 失败</li></ul>  |
- 
+
 ### h. 查询合约
 调用合约查询方法，查询方法仅访问合约维护的数据，并不能将操作上链。
 
@@ -626,8 +626,201 @@ func testQueryWasmContract() {
 | *pb.PreExecWithSelectUTXOResponse | 预执行结果，解析response得到结果 |
 | error    | <ul><li>nil: 创建成功</li><li>non-nil: 失败</li></ul>  |
 
+## 4.5 solidity 合约
+
+solidity 智能合约相关的操作，包括智能合约的部署、调用、查询等。合约名为区分一条链上合约的唯一标识。
+
+### a. 初始化 solidity 合约客户端
+
+构造一个可以操作智能合约的客户端,调用智能合约的相关操作时必须通过该客户端。
+
+#### 1.方法名称
+
+* func InitSolContract(account *account.Account, node, bcName, contractName, contractAccount string) \*SolContract
+
+#### 2.参数
+
+| 参数名          |       含义       |             类型 |
+| :-------------- | :--------------: | ---------------: |
+| account         |    区块链账户    | *account.Account |
+| node            | 超级链网络的地址 |           string |
+| bcName          |      链名称      |           string |
+| contractName    | 要操作的合约名称 |           string |
+| contractAccount |     合约账号     |           string |
+
+#### 3.返回
+
+| 类型         |          含义           |
+| :----------- | :---------------------: |
+| *SolContract | solidity 合约操作客户端 |
+
+
+### b. 部署安装 solidity 合约
+
+直接部署合约，并返回部署合约的交易id。也可以通过操作c预执行+操作d执行来完成相同的操作。
+
+#### 1.方法名称
+
+* func (c *SolContract) Deploy(args map[string]string, bin, abi []byte) (string, error)
+
+#### 2.参数
+
+| 参数名 |             含义             |              类型 |
+| :----- | :--------------------------: | ----------------: |
+| args   |         合约部署参数         | map[string]string |
+| bin    | solidity 合约编译的 bin 文件 |            []byte |
+| abi    | solidity 合约编译的 abi 文件 |            []byte |
+
+#### 3.返回
+
+| 类型   |                         含义                          |
+| :----- | :---------------------------------------------------: |
+| string |                 创建合约账号的交易ID                  |
+| error  | <ul><li>nil: 创建成功</li><li>non-nil: 失败</li></ul> |
+
+
+### c. 预执行部署安装合约
+
+预执行部署安装合约，通过预执行结果可以获取安装合约需要支付的gas费用。
+
+#### 1.方法名称
+
+* func (c SolContract) PreDeploySolContract(arg map[string]string, bin, abi []byte) (pb.PreExecWithSelectUTXOResponse, error)
+
+#### 2.参数
+
+| 参数名 |             含义             |              类型 |
+| :----- | :--------------------------: | ----------------: |
+| args   |         合约部署参数         | map[string]string |
+| bin    | solidity 合约编译的 bin 文件 |            []byte |
+| abi    | solidity 合约编译的 abi 文件 |            []byte |
+
+#### 3.返回
+
+| 类型                              |                       含义                        |
+| :-------------------------------- | :-----------------------------------------------: |
+| *pb.PreExecWithSelectUTXOResponse |                    预执行结果                     |
+| error                             | <ul><li>nil: 成功</li><li>non-nil: 失败</li></ul> |
+
+
+### d. 根据预执行结果部署安装合约
+
+根据预执行的结果继续完成合约的安装部署
+
+#### 1.方法名称
+
+* func (c *SolContract) PostSolContract(preExeWithSelRes *pb.PreExecWithSelectUTXOResponse, amount string) (string, error)
+
+#### 2.参数
+
+| 参数名           |       含义       |                              类型 |
+| :--------------- | :--------------: | --------------------------------: |
+| preExeWithSelRes | 预执行返回的结果 | *pb.PreExecWithSelectUTXOResponse |
+
+#### 3.返回
+
+| 类型   |           含义           |
+| :----- | :----------------------: |
+| string |     安装合约的交易ID     |
+| error  | nil：成功；non-nil：失败 |
+
+### e. 调用 solidity 合约
+
+调用智能合约，并返回调用智能合约交易的交易id。该操作也可以通过操作f预执行+操作g执行来完成。
+
+#### 1.方法名称
+
+* func (c *SolContract) Invoke(methodName string, args map[string]string, amount string) (string, error)
+
+#### 2.参数
+
+| 参数名     |                  含义                  |              类型 |
+| :--------- | :------------------------------------: | ----------------: |
+| methodName |                合约方法                |            string |
+| args       |              合约方法参数              | map[string]string |
+| amount     | 调用 solidity 合约同时转账给合约的金额 |            string |
+
+#### 3.返回
+
+| 类型   |                         含义                          |
+| :----- | :---------------------------------------------------: |
+| string |                   调用合约的交易ID                    |
+| error  | <ul><li>nil: 创建成功</li><li>non-nil: 失败</li></ul> |
+
+### f. 预执行调用合约
+
+预执行调用合约，通过该函数返回值可以获取执行合约需要的gas费用
+
+#### 1.方法名称
+
+* func (c SolContract) PreInvokeSolContract(methodName string, args map[string]string, amount string) (pb.PreExecWithSelectUTXOResponse, error)
+
+#### 2.参数
+
+| 参数名     |                  含义                  |              类型 |
+| :--------- | :------------------------------------: | ----------------: |
+| methodName |                合约方法                |            string |
+| args       |              合约部署参数              | map[string]string |
+| amount     | 调用 solidity 合约同时转账给合约的金额 |            string |
+
+#### 3.返回
+
+| 类型                              |                         含义                          |
+| :-------------------------------- | :---------------------------------------------------: |
+| *pb.PreExecWithSelectUTXOResponse |                      预执行结果                       |
+| error                             | <ul><li>nil: 创建成功</li><li>non-nil: 失败</li></ul> |
+
+
+### g. 根据预执行结果调用合约
+
+通过预执行的结果继续完成合约的调用。
+
+#### 1.方法名称
+
+* func (c *SolContract) PostSolContract(preExeWithSelRes *pb.PreExecWithSelectUTXOResponse, amount string) (string, error)
+
+#### 2.参数
+
+| 参数名           |                  含义                  |                              类型 |
+| :--------------- | :------------------------------------: | --------------------------------: |
+| preExeWithSelRes |               预执行结果               | *pb.PreExecWithSelectUTXOResponse |
+| amount           | 调用 solidity 合约同时转账给合约的金额 |                            string |
+
+#### 3.返回
+
+| 类型   |                         含义                          |
+| :----- | :---------------------------------------------------: |
+| string |                   调用合约的交易ID                    |
+| error  | <ul><li>nil: 创建成功</li><li>non-nil: 失败</li></ul> |
+
+### h. 查询合约
+
+调用合约查询方法，查询方法仅访问合约维护的数据，并不能将操作上链。
+
+
+#### 1.方法名称
+
+* func (c SolContract) Query(methodName string, args map[string]string) (pb.InvokeRPCResponse, error)
+
+#### 2.参数
+
+| 参数名     |     含义     |              类型 |
+| :--------- | :----------: | ----------------: |
+| methodName |   合约方法   |            string |
+| args       | 合约方法参数 | map[string]string |
+
+
+#### 3.返回
+
+| 类型                              |                         含义                          |
+| :-------------------------------- | :---------------------------------------------------: |
+| *pb.PreExecWithSelectUTXOResponse |           预执行结果，解析response得到结果            |
+| error                             | <ul><li>nil: 创建成功</li><li>non-nil: 失败</li></ul> |
+
+## 
 
 # 5 词汇表
+
 | 类型  | 含义 |
 | :------------ |:---------------:|
 | 区块链账户 | 普通用户，有自己的addres，公私钥 |
