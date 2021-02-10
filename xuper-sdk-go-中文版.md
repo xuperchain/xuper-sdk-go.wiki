@@ -626,17 +626,17 @@ func testQueryWasmContract() {
 | *pb.PreExecWithSelectUTXOResponse | 预执行结果，解析response得到结果 |
 | error    | <ul><li>nil: 创建成功</li><li>non-nil: 失败</li></ul>  |
 
-## 4.5 solidity 合约
+## 4.5 EVM 合约
 
-solidity 智能合约相关的操作，包括智能合约的部署、调用、查询等。合约名为区分一条链上合约的唯一标识。
+EVM 智能合约相关的操作，包括智能合约的部署、调用、查询等。合约名为区分一条链上合约的唯一标识。
 
-### a. 初始化 solidity 合约客户端
+### a. 初始化 EVM 合约客户端
 
 构造一个可以操作智能合约的客户端,调用智能合约的相关操作时必须通过该客户端。
 
 #### 1.方法名称
 
-* func InitSolContract(account *account.Account, node, bcName, contractName, contractAccount string) \*SolContract
+* func InitEVMContract(account *account.Account, node, bcName, contractName, contractAccount string) \*EVMlContract
 
 #### 2.参数
 
@@ -650,26 +650,26 @@ solidity 智能合约相关的操作，包括智能合约的部署、调用、�
 
 #### 3.返回
 
-| 类型         |          含义           |
-| :----------- | :---------------------: |
-| *SolContract | solidity 合约操作客户端 |
+| 类型         |        含义        |
+| :----------- | :----------------: |
+| *EVMContract | EVM 合约操作客户端 |
 
 
-### b. 部署安装 solidity 合约
+### b. 部署安装 EVM 合约
 
 直接部署合约，并返回部署合约的交易id。也可以通过操作c预执行+操作d执行来完成相同的操作。
 
 #### 1.方法名称
 
-* func (c *SolContract) Deploy(args map[string]string, bin, abi []byte) (string, error)
+* func (c *EVMContract) Deploy(args map[string]string, bin, abi []byte) (string, error)
 
 #### 2.参数
 
-| 参数名 |             含义             |              类型 |
-| :----- | :--------------------------: | ----------------: |
-| args   |         合约部署参数         | map[string]string |
-| bin    | solidity 合约编译的 bin 文件 |            []byte |
-| abi    | solidity 合约编译的 abi 文件 |            []byte |
+| 参数名 |          含义           |              类型 |
+| :----- | :---------------------: | ----------------: |
+| args   |      合约部署参数       | map[string]string |
+| bin    | EVM 合约编译的 bin 文件 |            []byte |
+| abi    | EVM 合约编译的 abi 文件 |            []byte |
 
 #### 3.返回
 
@@ -685,15 +685,15 @@ solidity 智能合约相关的操作，包括智能合约的部署、调用、�
 
 #### 1.方法名称
 
-* func (c SolContract) PreDeploySolContract(arg map[string]string, bin, abi []byte) (pb.PreExecWithSelectUTXOResponse, error)
+* func (c EVMContract) PreDeployEVMContract(arg map[string]string, bin, abi []byte) (pb.PreExecWithSelectUTXOResponse, error)
 
 #### 2.参数
 
-| 参数名 |             含义             |              类型 |
-| :----- | :--------------------------: | ----------------: |
-| args   |         合约部署参数         | map[string]string |
-| bin    | solidity 合约编译的 bin 文件 |            []byte |
-| abi    | solidity 合约编译的 abi 文件 |            []byte |
+| 参数名 |          含义           |              类型 |
+| :----- | :---------------------: | ----------------: |
+| args   |      合约部署参数       | map[string]string |
+| bin    | EVM 合约编译的 bin 文件 |            []byte |
+| abi    | EVM 合约编译的 abi 文件 |            []byte |
 
 #### 3.返回
 
@@ -709,7 +709,7 @@ solidity 智能合约相关的操作，包括智能合约的部署、调用、�
 
 #### 1.方法名称
 
-* func (c *SolContract) PostSolContract(preExeWithSelRes *pb.PreExecWithSelectUTXOResponse, amount string) (string, error)
+* func (c *EVMContract) PostEVMContract(preExeWithSelRes *pb.PreExecWithSelectUTXOResponse, amount string) (string, error)
 
 #### 2.参数
 
@@ -724,21 +724,21 @@ solidity 智能合约相关的操作，包括智能合约的部署、调用、�
 | string |     安装合约的交易ID     |
 | error  | nil：成功；non-nil：失败 |
 
-### e. 调用 solidity 合约
+### e. 调用 EVM 合约
 
 调用智能合约，并返回调用智能合约交易的交易id。该操作也可以通过操作f预执行+操作g执行来完成。
 
 #### 1.方法名称
 
-* func (c *SolContract) Invoke(methodName string, args map[string]string, amount string) (string, error)
+* func (c *EVMContract) Invoke(methodName string, args map[string]string, amount string) (string, error)
 
 #### 2.参数
 
-| 参数名     |                  含义                  |              类型 |
-| :--------- | :------------------------------------: | ----------------: |
-| methodName |                合约方法                |            string |
-| args       |              合约方法参数              | map[string]string |
-| amount     | 调用 solidity 合约同时转账给合约的金额 |            string |
+| 参数名     |               含义                |              类型 |
+| :--------- | :-------------------------------: | ----------------: |
+| methodName |             合约方法              |            string |
+| args       |           合约方法参数            | map[string]string |
+| amount     | 调用 EVM 合约同时转账给合约的金额 |            string |
 
 #### 3.返回
 
@@ -753,15 +753,15 @@ solidity 智能合约相关的操作，包括智能合约的部署、调用、�
 
 #### 1.方法名称
 
-* func (c SolContract) PreInvokeSolContract(methodName string, args map[string]string, amount string) (pb.PreExecWithSelectUTXOResponse, error)
+* func (c EVMContract) PreInvokeEVMContract(methodName string, args map[string]string, amount string) (pb.PreExecWithSelectUTXOResponse, error)
 
 #### 2.参数
 
-| 参数名     |                  含义                  |              类型 |
-| :--------- | :------------------------------------: | ----------------: |
-| methodName |                合约方法                |            string |
-| args       |              合约部署参数              | map[string]string |
-| amount     | 调用 solidity 合约同时转账给合约的金额 |            string |
+| 参数名     |               含义                |              类型 |
+| :--------- | :-------------------------------: | ----------------: |
+| methodName |             合约方法              |            string |
+| args       |           合约部署参数            | map[string]string |
+| amount     | 调用 EVM 合约同时转账给合约的金额 |            string |
 
 #### 3.返回
 
@@ -777,14 +777,14 @@ solidity 智能合约相关的操作，包括智能合约的部署、调用、�
 
 #### 1.方法名称
 
-* func (c *SolContract) PostSolContract(preExeWithSelRes *pb.PreExecWithSelectUTXOResponse, amount string) (string, error)
+* func (c *EVMContract) PostEVMContract(preExeWithSelRes *pb.PreExecWithSelectUTXOResponse, amount string) (string, error)
 
 #### 2.参数
 
-| 参数名           |                  含义                  |                              类型 |
-| :--------------- | :------------------------------------: | --------------------------------: |
-| preExeWithSelRes |               预执行结果               | *pb.PreExecWithSelectUTXOResponse |
-| amount           | 调用 solidity 合约同时转账给合约的金额 |                            string |
+| 参数名           |               含义                |                              类型 |
+| :--------------- | :-------------------------------: | --------------------------------: |
+| preExeWithSelRes |            预执行结果             | *pb.PreExecWithSelectUTXOResponse |
+| amount           | 调用 EVM 合约同时转账给合约的金额 |                            string |
 
 #### 3.返回
 
@@ -800,7 +800,7 @@ solidity 智能合约相关的操作，包括智能合约的部署、调用、�
 
 #### 1.方法名称
 
-* func (c SolContract) Query(methodName string, args map[string]string) (pb.InvokeRPCResponse, error)
+* func (c EVMContract) Query(methodName string, args map[string]string) (pb.InvokeRPCResponse, error)
 
 #### 2.参数
 
